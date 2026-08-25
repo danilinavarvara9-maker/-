@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Конструктор промтов для веб-игр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #f0f6ff;
+    background-image:
+      linear-gradient(#dce8f5 1px, transparent 1px),
+      linear-gradient(90deg, #dce8f5 1px, transparent 1px);
+    background-size: 28px 28px;
+    min-height: 100vh;
+    padding: 30px 20px 60px;
+    color: #1e3a5f;
+    position: relative;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 3;
+  }
+
+  /* Шапка в виде школьной доски */
+  .header {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+    border-radius: 20px;
+    padding: 35px 30px 30px;
+    margin-bottom: 30px;
+    text-align: center;
+    border: 3px solid #2563eb;
+    box-shadow: 
+      0 8px 25px rgba(37, 99, 235, 0.15),
+      inset 0 -4px 0 #dbeafe;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(
+      90deg,
+      #2563eb 0,
+      #2563eb 20px,
+      #ffffff 20px,
+      #ffffff 40px
+    );
+  }
+
+  h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 3em;
+    color: #1e40af;
+    margin-bottom: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-shadow: 2px 2px 0 #dbeafe;
+  }
+
+  .subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5em;
+    color: #3b82f6;
+    font-weight: 500;
+  }
+
+  .school-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+    font-size: 1.8em;
+  }
+
+  .school-icons span {
+    display: inline-block;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  .school-icons span:nth-child(2) { animation-delay: 0.2s; }
+  .school-icons span:nth-child(3) { animation-delay: 0.4s; }
+  .school-icons span:nth-child(4) { animation-delay: 0.6s; }
+  .school-icons span:nth-child(5) { animation-delay: 0.8s; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .note {
+    background: #ffffff;
+    padding: 20px 25px;
+    border-radius: 15px;
+    margin: 0 0 30px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1em;
+    color: #1e3a5f;
+    border: 2px dashed #3b82f6;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .note::before {
+    content: '📋';
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    font-size: 1.8em;
+    background: #f0f6ff;
+    padding: 0 8px;
+  }
+
+  .note strong {
+    color: #1e40af;
+    font-weight: 700;
+  }
+
+  .section {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 30px 35px;
+    margin-bottom: 28px;
+    box-shadow: 
+      0 6px 18px rgba(37, 99, 235, 0.1),
+      0 2px 4px rgba(37, 99, 235, 0.05);
+    position: relative;
+    border: 2px solid #dbeafe;
+    border-left: 6px solid #2563eb;
+  }
+
+  /* Номер секции как школьный значок */
+  .section::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -18px;
+    left: 25px;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.4em;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+    border: 3px solid #ffffff;
+  }
+
+  h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.9em;
+    color: #1e40af;
+    margin-bottom: 22px;
+    padding-left: 50px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h2::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #dbeafe 0%, transparent 100%);
+    margin-left: 10px;
+  }
+
+  .field {
+    margin-bottom: 22px;
+  }
+
+  label {
+    display: block;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1em;
+    color: #1e3a5f;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .label-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    color: #1e40af;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    margin-right: 8px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.95em;
+    font-weight: 600;
+  }
+
+  select, input[type="text"], input[type="number"], textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05em;
+    border: 2px solid #bfdbfe;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1e3a5f;
+    transition: all 0.25s;
+    margin-bottom: 8px;
+  }
+
+  select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3e%3cpath fill='%232563eb' d='M6 8L0 0h12z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+    appearance: none;
+  }
+
+  select:focus, input:focus, textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #f8fbff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.6;
+  }
+
+  .hint {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1em;
+    color: #3b82f6;
+    margin-top: 6px;
+    padding-left: 12px;
+    border-left: 3px solid #93c5fd;
+    font-weight: 500;
+  }
+
+  .checkboxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    background: #f8fbff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid #dbeafe;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1em;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    color: #1e3a5f;
+  }
+
+  .checkbox-item:hover {
+    background: #dbeafe;
+    border-color: #3b82f6;
+    transform: translateX(3px);
+  }
+
+  .checkbox-item input {
+    margin-right: 10px;
+    accent-color: #2563eb;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+
+  .btn {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3em;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-generate {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 40px auto 20px;
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    color: #ffffff;
+    font-size: 1.8em;
+    padding: 20px 40px;
+    box-shadow: 
+      0 6px 18px rgba(37, 99, 235, 0.35),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.1);
+    border: 3px solid #ffffff;
+    position: relative;
+  }
+
+  .btn-generate:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+      0 10px 25px rgba(37, 99, 235, 0.45),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-generate:active {
+    transform: translateY(0);
+  }
+
+  .btn-copy {
+    background: #ffffff;
+    color: #1e40af;
+    border: 2px solid #2563eb;
+    margin: 0 auto 40px;
+    display: block;
+  }
+
+  .btn-copy:hover {
+    background: #dbeafe;
+  }
+
+  #promptOutput {
+    background: #ffffff;
+    border: 2px solid #2563eb;
+    border-radius: 15px;
+    padding: 28px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05em;
+    color: #1e3a5f;
+    white-space: pre-wrap;
+    line-height: 1.7;
+    max-height: 600px;
+    overflow-y: auto;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
+    display: none;
+    margin: 20px 0;
+    position: relative;
+  }
+
+  #promptOutput::before {
+    content: '📝 Ваш промт';
+    position: absolute;
+    top: -14px;
+    left: 20px;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 4px 14px;
+    border-radius: 8px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.95em;
+    font-weight: 600;
+  }
+
+  #promptOutput.visible {
+    display: block;
+    animation: slideDown 0.4s ease;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Большое поле для заданий */
+  .tasks-area {
+    background: #f8fbff;
+    border: 2px dashed #93c5fd;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 10px;
+  }
+
+  .tasks-area textarea {
+    min-height: 200px;
+    background: #ffffff;
+    border: 2px solid #bfdbfe;
+    font-size: 1.05em;
+    line-height: 1.8;
+  }
+
+  .format-example {
+    background: #ffffff;
+    border-left: 4px solid #2563eb;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-top: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1em;
+    color: #1e3a5f;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.08);
+  }
+
+  .format-example strong {
+    color: #1e40af;
+    font-weight: 700;
+  }
+
+  /* Декоративные школьные элементы */
+  .decor {
+    position: fixed;
+    pointer-events: none;
+    opacity: 0.15;
+    font-size: 4em;
+    z-index: 0;
+  }
+
+  .d-1 { top: 15%; left: 2%; transform: rotate(-15deg); }
+  .d-2 { top: 40%; right: 2%; transform: rotate(20deg); }
+  .d-3 { bottom: 20%; left: 3%; transform: rotate(10deg); }
+  .d-4 { bottom: 5%; right: 3%; transform: rotate(-10deg); }
+
+  /* Линейка сверху */
+  .ruler {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 18px;
+    background: repeating-linear-gradient(
+      90deg,
+      #2563eb 0,
+      #2563eb 1px,
+      transparent 1px,
+      transparent 10px
+    ), #dbeafe;
+    border-bottom: 2px solid #2563eb;
+    z-index: 100;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 25px 12px 40px; }
+    h1 { font-size: 2em; }
+    .subtitle { font-size: 1.2em; }
+    .school-icons { font-size: 1.4em; gap: 10px; }
+    .section { padding: 25px 18px; }
+    h2 { font-size: 1.5em; padding-left: 45px; }
+    .checkboxes { grid-template-columns: 1fr; }
+    .btn-generate { font-size: 1.4em; padding: 16px 25px; }
+    .decor { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ruler"></div>
+
+<div class="decor d-1">📚</div>
+<div class="decor d-2">✏️</div>
+<div class="decor d-3">📐</div>
+<div class="decor d-4">🎓</div>
+
+<div class="container">
+
+  <div class="header">
+    <h1>Конструктор промтов</h1>
+    <p class="subtitle">✎ для создания интерактивных веб-игр ✎</p>
+    <div class="school-icons">
+      <span>📚</span>
+      <span>✏️</span>
+      <span>📐</span>
+      <span>🎒</span>
+      <span>🔔</span>
+    </div>
+  </div>
+
+  <div class="note">
+    Заполните поля — выберите из списка или напишите своё значение. <strong>Незаполненные поля будут помечены словом «свободное»</strong> — нейросеть сама подберёт подходящее. В конце нажмите «Сгенерировать промт»!
+  </div>
+
+  <!-- СЕКЦИЯ 1: ОСНОВНАЯ ИНФОРМАЦИЯ -->
+  <div class="section" data-num="1">
+    <h2>Основная информация</h2>
+
+    <div class="field">
+      <label><span class="label-num">1.1</span>Тип игры</label>
+      <select id="gameType">
+        <option value="">-- выберите из списка --</option>
+        <option>квест</option>
+        <option>викторина</option>
+        <option>аркада</option>
+        <option>симулятор</option>
+        <option>кликер</option>
+        <option>drag-and-drop</option>
+        <option>escape-room</option>
+        <option>RPG</option>
+        <option>ритм-игра</option>
+      </select>
+      <input type="text" placeholder="или введите свой тип игры" data-for="gameType">
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">1.2</span>Предмет</label>
+      <select id="subject">
+        <option value="">-- выберите из списка --</option>
+        <option>русский язык</option>
+        <option>математика</option>
+        <option>литература</option>
+        <option>окружающий мир</option>
+        <option>история</option>
+        <option>биология</option>
+        <option>география</option>
+        <option>физика</option>
+        <option>химия</option>
+        <option>информатика</option>
+        <option>английский язык</option>
+        <option>немецкий язык</option>
+        <option>ОБЖ</option>
+        <option>технология</option>
+        <option>ИЗО</option>
+        <option>музыка</option>
+      </select>
+      <input type="text" placeholder="или введите свой предмет" data-for="subject">
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">1.3</span>Класс</label>
+      <select id="grade">
+        <option value="">-- выберите из списка --</option>
+        <option>1</option><option>2</option><option>3</option><option>4</option>
+        <option>5</option><option>6</option><option>7</option><option>8</option>
+        <option>9</option><option>10</option><option>11</option>
+      </select>
+      <input type="text" placeholder="или введите (например: 5-6)" data-for="grade">
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">1.4</span>Вселенная / Стиль</label>
+      <select id="universe">
+        <option value="">-- выберите из списка --</option>
+        <optgroup label="Мультфильмы">
+          <option>Гравити Фолз</option>
+          <option>Хогвартс</option>
+          <option>Шрек</option>
+          <option>Головоломка</option>
+          <option>Холодное сердце</option>
+          <option>Покемоны</option>
+        </optgroup>
+        <optgroup label="Игры">
+          <option>Матрица</option>
+          <option>Симс</option>
+          <option>Stardew Valley</option>
+          <option>Genshin Impact</option>
+          <option>Minecraft</option>
+        </optgroup>
+        <optgroup label="Кино">
+          <option>Звёздные войны</option>
+          <option>Игра в кальмара</option>
+          <option>Властелин колец</option>
+          <option>Ведьмак</option>
+          <option>Marvel</option>
+        </optgroup>
+        <optgroup label="Темы">
+          <option>Космос</option>
+          <option>Подводный мир</option>
+          <option>Джунгли</option>
+          <option>Древний Египет</option>
+          <option>Пираты</option>
+          <option>Киберпанк</option>
+          <option>Стимпанк</option>
+          <option>Средневековье</option>
+          <option>80-е</option>
+          <option>Япония</option>
+          <option>Нуар</option>
+        </optgroup>
+      </select>
+      <input type="text" placeholder="или введите свою вселенную" data-for="universe">
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 2: ВИЗУАЛ -->
+  <div class="section" data-num="2">
+    <h2>🎨 Визуал и стиль</h2>
+
+    <div class="field">
+      <label><span class="label-num">2.1</span>Тема оформления</label>
+      <textarea id="theme" placeholder="Опишите тему визуально: например, «старый дневник с пожелтевшими страницами» или «космический корабль с мигающими лампочками»"></textarea>
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">2.2</span>Цветовая палитра</label>
+      <select id="palette">
+        <option value="">-- выберите готовую палитру --</option>
+        <option>пастельная (розовый, мятный, лавандовый)</option>
+        <option>акварельная (голубой, персиковый, бежевый)</option>
+        <option>сепия (коричневый, бежевый, бордовый)</option>
+        <option>неон (чёрный, зелёный, розовый)</option>
+        <option>тёмная магия (изумрудный, чёрный, золотой)</option>
+        <option>сказочная (голубой, белый, серебряный)</option>
+        <option>пиксельная (яркие основные цвета)</option>
+        <option>природная (зелёный, коричневый, жёлтый)</option>
+        <option>морская (бирюзовый, коралловый, песочный)</option>
+        <option>ретро (розовый, голубой, жёлтый)</option>
+      </select>
+      <input type="text" placeholder="или введите свои цвета: основной / фон / текст / акцент" data-for="palette">
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">2.3</span>Шрифты</label>
+      <select id="fonts">
+        <option value="">-- выберите пару шрифтов --</option>
+        <option>Marck Script / Caveat (рукописные)</option>
+        <option>Pacifico / Indie Flower (детские)</option>
+        <option>Playfair Display / Lora (классика)</option>
+        <option>Russo One / Inter (современные)</option>
+        <option>Press Start 2P / Space Mono (ретро)</option>
+        <option>Bebas Neue / Oswald (динамичные)</option>
+        <option>Merriweather / Old Standard TT (серьёзные)</option>
+        <option>Creepster / Shadows Into Light (мистика)</option>
+      </select>
+      <input type="text" placeholder="или введите свои: заголовки / текст / кнопки" data-for="fonts">
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">2.4</span>Эффекты (можно несколько)</label>
+      <div class="checkboxes" data-key="effects">
+        <label class="checkbox-item"><input type="checkbox" value="пергамент/бумага"> пергамент/бумага</label>
+        <label class="checkbox-item"><input type="checkbox" value="неон"> неон</label>
+        <label class="checkbox-item"><input type="checkbox" value="пиксели"> пиксели</label>
+        <label class="checkbox-item"><input type="checkbox" value="акварель"> акварель</label>
+        <label class="checkbox-item"><input type="checkbox" value="виньетка"> виньетка</label>
+        <label class="checkbox-item"><input type="checkbox" value="свечение"> свечение</label>
+        <label class="checkbox-item"><input type="checkbox" value="дождь/снег"> дождь/снег</label>
+        <label class="checkbox-item"><input type="checkbox" value="рваные края"> рваные края</label>
+        <label class="checkbox-item"><input type="checkbox" value="скотч"> скотч</label>
+        <label class="checkbox-item"><input type="checkbox" value="клетка тетради"> клетка тетради</label>
+        <label class="checkbox-item"><input type="checkbox" value="тени"> тени</label>
+        <label class="checkbox-item"><input type="checkbox" value="блики"> блики</label>
+      </div>
+      <input type="text" placeholder="или добавьте свои эффекты" id="effectsCustom">
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">2.5</span>Атмосфера</label>
+      <select id="mood">
+        <option value="">-- выберите --</option>
+        <option>загадочная</option>
+        <option>весёлая</option>
+        <option>серьёзная</option>
+        <option>таинственная</option>
+        <option>уютная</option>
+        <option>эпическая</option>
+        <option>футуристическая</option>
+        <option>приключенческая</option>
+        <option>добрая</option>
+        <option>напряжённая</option>
+      </select>
+      <input type="text" placeholder="или опишите свою атмосферу" data-for="mood">
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 3: СТРУКТУРА -->
+  <div class="section" data-num="3">
+    <h2>🗺️ Структура игры</h2>
+
+    <div class="field">
+      <label><span class="label-num">3.1</span>Количество уровней / заданий</label>
+      <input type="number" id="levels" min="1" max="50" placeholder="например: 6">
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">3.2</span>Сюжет / Легенда</label>
+      <textarea id="story" placeholder="Краткое описание сюжета: кто главный герой, какая цель, что нужно сделать..."></textarea>
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">3.3</span>Экраны (можно несколько)</label>
+      <div class="checkboxes" data-key="screens">
+        <label class="checkbox-item"><input type="checkbox" value="Титульный"> Титульный</label>
+        <label class="checkbox-item"><input type="checkbox" value="Интро"> Интро</label>
+        <label class="checkbox-item"><input type="checkbox" value="Карта/Локация"> Карта/Локация</label>
+        <label class="checkbox-item"><input type="checkbox" value="Задание"> Задание</label>
+        <label class="checkbox-item"><input type="checkbox" value="Награда"> Награда</label>
+        <label class="checkbox-item"><input type="checkbox" value="Финал"> Финал</label>
+        <label class="checkbox-item"><input type="checkbox" value="Инвентарь"> Инвентарь</label>
+        <label class="checkbox-item"><input type="checkbox" value="Настройки"> Настройки</label>
+      </div>
+      <input type="text" placeholder="или добавьте свои экраны" id="screensCustom">
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 4: МЕХАНИКА -->
+  <div class="section" data-num="4">
+    <h2>⚙️ Механика</h2>
+
+    <div class="field">
+      <label><span class="label-num">4.1</span>Управление (можно несколько)</label>
+      <div class="checkboxes" data-key="controls">
+        <label class="checkbox-item"><input type="checkbox" value="клик по кнопкам"> клик по кнопкам</label>
+        <label class="checkbox-item"><input type="checkbox" value="клик по элементам"> клик по элементам</label>
+        <label class="checkbox-item"><input type="checkbox" value="ввод текста"> ввод текста</label>
+        <label class="checkbox-item"><input type="checkbox" value="выбор из списка"> выбор из списка</label>
+        <label class="checkbox-item"><input type="checkbox" value="drag-and-drop"> drag-and-drop</label>
+        <label class="checkbox-item"><input type="checkbox" value="стрелки клавиатуры"> стрелки клавиатуры</label>
+        <label class="checkbox-item"><input type="checkbox" value="свайп"> свайп</label>
+        <label class="checkbox-item"><input type="checkbox" value="клик по буквам"> клик по буквам</label>
+      </div>
+      <input type="text" placeholder="или добавьте своё управление" id="controlsCustom">
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">4.2</span>Типы заданий (можно несколько)</label>
+      <div class="checkboxes" data-key="taskTypes">
+        <label class="checkbox-item"><input type="checkbox" value="выбор ответа"> выбор ответа</label>
+        <label class="checkbox-item"><input type="checkbox" value="вставка слова/буквы"> вставка слова/буквы</label>
+        <label class="checkbox-item"><input type="checkbox" value="установи соответствие"> установи соответствие</label>
+        <label class="checkbox-item"><input type="checkbox" value="верно/неверно"> верно/неверно</label>
+        <label class="checkbox-item"><input type="checkbox" value="исправь ошибку"> исправь ошибку</label>
+        <label class="checkbox-item"><input type="checkbox" value="расставь по порядку"> расставь по порядку</label>
+        <label class="checkbox-item"><input type="checkbox" value="открытый ответ"> открытый ответ</label>
+        <label class="checkbox-item"><input type="checkbox" value="расстановка знаков"> расстановка знаков</label>
+        <label class="checkbox-item"><input type="checkbox" value="морфология"> морфология</label>
+        <label class="checkbox-item"><input type="checkbox" value="ударения"> ударения</label>
+        <label class="checkbox-item"><input type="checkbox" value="найди ошибку"> найди ошибку</label>
+        <label class="checkbox-item"><input type="checkbox" value="составь слово"> составь слово</label>
+        <label class="checkbox-item"><input type="checkbox" value="синонимы/антонимы"> синонимы/антонимы</label>
+        <label class="checkbox-item"><input type="checkbox" value="классификация"> классификация</label>
+        <label class="checkbox-item"><input type="checkbox" value="хронология"> хронология</label>
+        <label class="checkbox-item"><input type="checkbox" value="работа с картой"> работа с картой</label>
+        <label class="checkbox-item"><input type="checkbox" value="формулы"> формулы</label>
+        <label class="checkbox-item"><input type="checkbox" value="уравнения"> уравнения</label>
+        <label class="checkbox-item"><input type="checkbox" value="расчёты/задачи"> расчёты/задачи</label>
+        <label class="checkbox-item"><input type="checkbox" value="логические задачи"> логические задачи</label>
+        <label class="checkbox-item"><input type="checkbox" value="последовательности"> последовательности</label>
+        <label class="checkbox-item"><input type="checkbox" value="анаграммы"> анаграммы</label>
+        <label class="checkbox-item"><input type="checkbox" value="ребусы"> ребусы</label>
+        <label class="checkbox-item"><input type="checkbox" value="кроссворд"> кроссворд</label>
+        <label class="checkbox-item"><input type="checkbox" value="пазл"> пазл</label>
+        <label class="checkbox-item"><input type="checkbox" value="заполнение таблицы"> заполнение таблицы</label>
+        <label class="checkbox-item"><input type="checkbox" value="выбор лишнего"> выбор лишнего</label>
+        <label class="checkbox-item"><input type="checkbox" value="определение части речи"> определение части речи</label>
+        <label class="checkbox-item"><input type="checkbox" value="склонение/спряжение"> склонение/спряжение</label>
+        <label class="checkbox-item"><input type="checkbox" value="род/число/падеж"> род/число/падеж</label>
+        <label class="checkbox-item"><input type="checkbox" value="времена глагола"> времена глагола</label>
+        <label class="checkbox-item"><input type="checkbox" value="пунктуация"> пунктуация</label>
+        <label class="checkbox-item"><input type="checkbox" value="орфография"> орфография</label>
+        <label class="checkbox-item"><input type="checkbox" value="выразительные средства"> выразительные средства</label>
+        <label class="checkbox-item"><input type="checkbox" value="работа с текстом"> работа с текстом</label>
+        <label class="checkbox-item"><input type="checkbox" value="составление плана"> составление плана</label>
+        <label class="checkbox-item"><input type="checkbox" value="работа с графиком/диаграммой"> работа с графиком/диаграммой</label>
+        <label class="checkbox-item"><input type="checkbox" value="координаты/геометрия"> координаты/геометрия</label>
+        <label class="checkbox-item"><input type="checkbox" value="соотнесение слова и картинки"> соотнесение слова и картинки</label>
+        <label class="checkbox-item"><input type="checkbox" value="перевод"> перевод</label>
+        <label class="checkbox-item"><input type="checkbox" value="аудирование"> аудирование</label>
+        <label class="checkbox-item"><input type="checkbox" value="сравнение/анализ"> сравнение/анализ</label>
+        <label class="checkbox-item"><input type="checkbox" value="mind-map/карта знаний"> mind-map/карта знаний</label>
+        <label class="checkbox-item"><input type="checkbox" value="биография/даты"> биография/даты</label>
+        <label class="checkbox-item"><input type="checkbox" value="строение/состав объекта"> строение/состав объекта</label>
+        <label class="checkbox-item"><input type="checkbox" value="эксперимент/опыт"> эксперимент/опыт</label>
+        <label class="checkbox-item"><input type="checkbox" value="сортировка"> сортировка</label>
+        <label class="checkbox-item"><input type="checkbox" value="поиск пары"> поиск пары</label>
+        <label class="checkbox-item"><input type="checkbox" value="лабиринт"> лабиринт</label>
+        <label class="checkbox-item"><input type="checkbox" value="код/шифр"> код/шифр</label>
+      </div>
+      <input type="text" placeholder="или добавьте свои типы заданий" id="tasksCustom">
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">4.3</span>Обратная связь (можно несколько)</label>
+      <div class="checkboxes" data-key="feedback">
+        <label class="checkbox-item"><input type="checkbox" value="зелёный/красный"> зелёный/красный</label>
+        <label class="checkbox-item"><input type="checkbox" value="тряска"> тряска</label>
+        <label class="checkbox-item"><input type="checkbox" value="салют"> салют</label>
+        <label class="checkbox-item"><input type="checkbox" value="прогресс-бар"> прогресс-бар</label>
+        <label class="checkbox-item"><input type="checkbox" value="счётчик очков"> счётчик очков</label>
+        <label class="checkbox-item"><input type="checkbox" value="счётчик жизней"> счётчик жизней</label>
+        <label class="checkbox-item"><input type="checkbox" value="таймер"> таймер</label>
+        <label class="checkbox-item"><input type="checkbox" value="подсказки"> подсказки</label>
+        <label class="checkbox-item"><input type="checkbox" value="звуковые эффекты"> звуковые эффекты</label>
+        <label class="checkbox-item"><input type="checkbox" value="анимация"> анимация</label>
+      </div>
+      <input type="text" placeholder="или добавьте свою обратную связь" id="feedbackCustom">
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">4.4</span>Награды (можно несколько)</label>
+      <div class="checkboxes" data-key="rewards">
+        <label class="checkbox-item"><input type="checkbox" value="карточка/страница"> карточка/страница</label>
+        <label class="checkbox-item"><input type="checkbox" value="анимация"> анимация</label>
+        <label class="checkbox-item"><input type="checkbox" value="баллы/оценка"> баллы/оценка</label>
+        <label class="checkbox-item"><input type="checkbox" value="звук"> звук</label>
+        <label class="checkbox-item"><input type="checkbox" value="секретный уровень"> секретный уровень</label>
+        <label class="checkbox-item"><input type="checkbox" value="достижения"> достижения</label>
+        <label class="checkbox-item"><input type="checkbox" value="значки"> значки</label>
+      </div>
+      <input type="text" placeholder="или добавьте свои награды" id="rewardsCustom">
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 5: ЗАДАНИЯ -->
+  <div class="section" data-num="5">
+    <h2>📝 Задания</h2>
+    <p class="hint">Опишите задания в свободной форме — так, как вам удобно. Нейросеть разберётся!</p>
+    
+    <div class="tasks-area">
+      <textarea id="tasksText" placeholder="Например:&#10;&#10;1. Найди ударную гласную в слове «конфета» — правильный ответ: «е»&#10;2. Подбери синоним к слову «храбрый» — ответ: «смелый»&#10;3. Разбери слово «подснежник» по составу&#10;4. Вставь пропущенную букву: «_дна» (окна)"></textarea>
+      
+      <div class="format-example">
+        <strong>💡 Совет:</strong> можно писать просто списком, с ответами и подсказками — в любом удобном формате. Чем подробнее опишете — тем точнее получится игра.
+      </div>
+    </div>
+
+    <div class="field" style="margin-top: 25px;">
+      <label><span class="label-num">5.2</span>Система оценки</label>
+      <textarea id="grading" placeholder="Например: 90%+ = отлично / 70-89% = хорошо / 50-69% = удовлетворительно / &lt;50% = доработка"></textarea>
+    </div>
+  </div>
+
+  <!-- СЕКЦИЯ 6: ТЕХНИЧЕСКИ -->
+  <div class="section" data-num="6">
+    <h2>🔧 Технические требования</h2>
+
+    <div class="field">
+      <label><span class="label-num">6.1</span>Библиотеки (можно несколько)</label>
+      <div class="checkboxes" data-key="libs">
+        <label class="checkbox-item"><input type="checkbox" value="Tailwind"> Tailwind</label>
+        <label class="checkbox-item"><input type="checkbox" value="Bootstrap"> Bootstrap</label>
+        <label class="checkbox-item"><input type="checkbox" value="Google Fonts"> Google Fonts</label>
+        <label class="checkbox-item"><input type="checkbox" value="чистый CSS"> чистый CSS</label>
+        <label class="checkbox-item"><input type="checkbox" value="Canvas API"> Canvas API</label>
+        <label class="checkbox-item"><input type="checkbox" value="Web Audio API"> Web Audio API</label>
+      </div>
+      <input type="text" placeholder="или добавьте свои библиотеки" id="libsCustom">
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">6.2</span>Адаптивность (можно несколько)</label>
+      <div class="checkboxes" data-key="adapt">
+        <label class="checkbox-item"><input type="checkbox" value="ПК"> ПК</label>
+        <label class="checkbox-item"><input type="checkbox" value="планшет"> планшет</label>
+        <label class="checkbox-item"><input type="checkbox" value="телефон (кнопки ≥44px)"> телефон (кнопки ≥44px)</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label><span class="label-num">6.3</span>Дополнительные требования</label>
+      <textarea id="techExtra" placeholder="Например: один HTML-файл, без внешних зависимостей (кроме CDN), плейсхолдеры с описанием в стиле игры..."></textarea>
+    </div>
+  </div>
+
+  <button class="btn btn-generate" onclick="generatePrompt()">✨ Сгенерировать промт ✨</button>
+
+  <div id="promptOutput"></div>
+  <button class="btn btn-copy" id="copyBtn" style="display:none;" onclick="copyPrompt()">📋 Скопировать промт</button>
+
+</div>
+
+<script>
+  document.querySelectorAll('input[data-for]').forEach(input => {
+    const selectId = input.getAttribute('data-for');
+    const select = document.getElementById(selectId);
+    input.addEventListener('input', () => {
+      if (input.value.trim()) select.value = '';
+    });
+    select.addEventListener('change', () => {
+      if (select.value) input.value = '';
+    });
+  });
+
+  function getVal(selectId) {
+    const customInput = document.querySelector(`input[data-for="${selectId}"]`);
+    const select = document.getElementById(selectId);
+    if (customInput && customInput.value.trim()) return customInput.value.trim();
+    return select ? select.value : '';
+  }
+
+  function getCheckedValues(key) {
+    const group = document.querySelector(`.checkboxes[data-key="${key}"]`);
+    if (!group) return [];
+    const items = [];
+    group.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => items.push(cb.value));
+    const customInput = document.getElementById(key + 'Custom');
+    if (customInput && customInput.value.trim()) items.push(customInput.value.trim());
+    return items;
+  }
+
+  function generatePrompt() {
+    try {
+      const gameType = getVal('gameType') || 'свободное';
+      const subject = getVal('subject') || 'свободное';
+      const grade = getVal('grade') || 'свободное';
+      const universe = getVal('universe') || 'свободное';
+      const theme = document.getElementById('theme').value.trim() || 'свободное';
+      const palette = getVal('palette') || 'свободное';
+      const fonts = getVal('fonts') || 'свободное';
+      const mood = getVal('mood') || 'свободное';
+      const levels = document.getElementById('levels').value || 'свободное';
+      const story = document.getElementById('story').value.trim() || 'свободное';
+
+      const effects = getCheckedValues('effects');
+      const screens = getCheckedValues('screens');
+      const controls = getCheckedValues('controls');
+      const taskTypes = getCheckedValues('taskTypes');
+      const feedback = getCheckedValues('feedback');
+      const rewards = getCheckedValues('rewards');
+
+      const tasksText = document.getElementById('tasksText').value.trim() || 'свободное';
+      const grading = document.getElementById('grading').value.trim() || 'свободное';
+
+      const libs = getCheckedValues('libs');
+      const adapt = getCheckedValues('adapt');
+      const techExtra = document.getElementById('techExtra').value.trim();
+
+      let prompt = `РОЛЬ: Ты — Senior Frontend-разработчик и геймдизайнер. Создай веб-игру (HTML + CSS + JS в одном файле): ${gameType} по ${subject} для ${grade} класса в стиле «${universe}».\n\n`;
+
+      prompt += `1. ВИЗУАЛ И СТИЛЬ\n`;
+      prompt += `Тема: ${theme}\n`;
+      prompt += `Цвета: ${palette}\n`;
+      prompt += `Шрифты: ${fonts}\n`;
+      if (effects.length) prompt += `Эффекты: ${effects.join(', ')}\n`;
+      prompt += `Атмосфера: ${mood}\n`;
+
+      prompt += `\n2. СТРУКТУРА\n`;
+      prompt += `Уровней: ${levels}\n`;
+      prompt += `Сюжет/Легенда: ${story}\n`;
+      if (screens.length) prompt += `Экраны: ${screens.join(' → ')}\n`;
+
+      prompt += `\n3. МЕХАНИКА\n`;
+      if (controls.length) prompt += `Управление: ${controls.join(', ')}\n`;
+      if (taskTypes.length) prompt += `Типы заданий: ${taskTypes.join(', ')}\n`;
+      if (feedback.length) prompt += `Обратная связь: ${feedback.join(', ')}\n`;
+      if (rewards.length) prompt += `Награды: ${rewards.join(', ')}\n`;
+
+      prompt += `\n4. ЗАДАНИЯ\n`;
+      prompt += `Предмет: ${subject}\n`;
+      prompt += `Класс: ${grade}\n`;
+      prompt += `Тема: ${theme}\n\n`;
+      prompt += `Список заданий:\n${tasksText}\n\n`;
+      prompt += `Оценка: ${grading}\n`;
+
+      prompt += `\n5. ТЕХНИЧЕСКИ\n`;
+      if (libs.length) prompt += `Библиотеки: ${libs.join(', ')}\n`;
+      if (adapt.length) prompt += `Адаптивность: ${adapt.join(', ')}\n`;
+      prompt += `Код: один HTML-файл, без внешних зависимостей (кроме CDN)\n`;
+      prompt += `Изображения: плейсхолдеры с описанием в стиле игры\n`;
+      if (techExtra) prompt += `Дополнительно: ${techExtra}\n`;
+
+      const output = document.getElementById('promptOutput');
+      output.textContent = prompt;
+      output.classList.add('visible');
+      document.getElementById('copyBtn').style.display = 'block';
+      output.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (error) {
+      console.error('Ошибка генерации:', error);
+      alert('Произошла ошибка при генерации промта.');
+    }
+  }
+
+  function copyPrompt() {
+    const text = document.getElementById('promptOutput').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      const orig = btn.textContent;
+      btn.textContent = '✓ Скопировано!';
+      setTimeout(() => {
+        btn.textContent = orig;
+      }, 2000);
+    }).catch(err => {
+      console.error('Ошибка копирования:', err);
+      alert('Не удалось скопировать. Выделите текст вручную.');
+    });
+  }
+</script>
+
+</body>
+</html>
